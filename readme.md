@@ -122,16 +122,16 @@ Routes are mounted beneath `/api` unless stated otherwise. See [the app router](
 | Endpoint or group | Purpose |
 | --- | --- |
 | `GET /api/health` | Health check |
-| `POST /api/auth/register`, `/login`, `/logout`; `GET /api/auth/me` | Customer authentication and session state |
-| `GET /api/categories`, `/products`, `/products/:slug` | Public catalogue |
-| `/api/cart`, `/cart/items`, `/cart/merge` | Cart CRUD and merge |
-| `/api/account/profile`, `/account/addresses` | Account and address operations |
+| `POST /api/auth/register`, `/api/auth/login`, `/api/auth/logout`; `GET /api/auth/me` | Customer authentication and session state |
+| `GET /api/categories`, `/api/products`, `/api/products/:slug` | Public catalogue |
+| `/api/cart`, `/api/cart/items`, `/api/cart/merge` | Cart CRUD and merge |
+| `/api/account/profile`, `/api/account/addresses` | Account and address operations |
 | `POST /api/orders`, `GET /api/orders/:orderNumber` | Order creation and detail |
 | `GET /api/orders/:orderNumber/invoice` | PDF invoice access |
-| `POST /api/payments/razorpay/create`, `/verify`, `/webhook` | Gateway order creation and signature-checked payment flow |
+| `POST /api/payments/razorpay/create`, `/api/payments/razorpay/verify`, `/api/payments/razorpay/webhook` | Gateway order creation and signature-checked payment flow |
 | `POST /api/payments/cod/confirm` | Cash-on-delivery confirmation |
 | `GET /api/sse/customer`, `/api/sse/admin` | Customer/admin event channels |
-| `/api/admin/products`, `/categories`, `/orders`, `/inventory`, `/dashboard`, `/users` | Administration |
+| `/api/admin/products`, `/api/admin/categories`, `/api/admin/orders`, `/api/admin/inventory`, `/api/admin/dashboard`, `/api/admin/users` | Administration |
 
 The payment service derives gateway amounts from stored order totals, verifies signatures, and updates relevant records within transactions. These controls are implemented in code; verify settlement and webhook behaviour using authorized sandbox credentials before relying on them.
 
